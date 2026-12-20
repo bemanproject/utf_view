@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSL-1.0
 
-cmake_minimum_required(VERSION 3.30...4.3)
+cmake_minimum_required(VERSION 3.30...4.4)
 
 include(infra/cmake/enable-experimental-import-std.cmake)
 
@@ -91,7 +91,7 @@ else()
 endif()
 
 if(BEMAN_UTF_VIEW_USE_MODULES)
-    target_link_libraries(beman.utf_view PRIVATE beman::transform_view)
+    target_link_libraries(beman.utf_view PUBLIC beman::transform_view)
 else()
     target_link_libraries(beman.utf_view INTERFACE beman::transform_view)
 endif()
@@ -107,7 +107,7 @@ else()
     beman_install_library(
         beman.utf_view
         TARGETS beman.utf_view
-        DEPENDENCIES "[===[beman.transform_view]===]"
+        DEPENDENCIES "beman.transform_view"
     )
 endif()
 configure_build_telemetry()
