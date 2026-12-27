@@ -82,6 +82,27 @@ ctest --test-dir build
 The file `./vcpkg.json` configures the list of dependencies that will be configured by
 vcpkg.
 
+To build beman.utf_view as a C++ module, enable the manifest's `modules` feature as well as
+the `BEMAN_UTF_VIEW_USE_MODULES` option. The feature makes vcpkg build beman.transform_view
+as a module too, which beman.utf_view's module imports:
+
+```shell
+cmake \
+  -B build \
+  -S . \
+  -G Ninja \
+  -DCMAKE_CXX_STANDARD=23 \
+  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+  -DVCPKG_MANIFEST_FEATURES=modules \
+  -DBEMAN_UTF_VIEW_USE_MODULES=ON
+cmake --build build
+ctest --test-dir build
+```
+
+This requires a compiler and standard library that support `import std;`. vcpkg must build
+beman.transform_view with the same compiler, standard library and compatible flags as
+beman.utf_view, or its module can't be imported.
+
 ### FetchContent
 
 Instead of installing the project's dependencies via a package manager, you can optionally

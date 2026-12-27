@@ -185,6 +185,9 @@ registry](https://github.com/bemanproject/vcpkg-registry) by configuring a
 
 Then, simply run `vcpkg install beman-utf-view`.
 
+To install utf_view as a C++ module instead, enable the `modules` feature:
+`vcpkg install "beman-utf-view[modules]"`.
+
 #### Manual
 
 To install beman.utf_view globally after building with the `gcc-release` preset, you can
