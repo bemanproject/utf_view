@@ -82,7 +82,9 @@ if(BEMAN_UTF_VIEW_USE_MODULES)
                     "${CMAKE_CURRENT_SOURCE_DIR}/include"
                     "${CMAKE_CURRENT_BINARY_DIR}/include"
     )
-    set_target_properties(beman.utf_view PROPERTIES CXX_MODULE_STD ON)
+    if(CMAKE_VERSION VERSION_LESS "4.5.0")
+        set_target_properties(beman.utf_view PROPERTIES CXX_MODULE_STD ON)
+    endif()
     target_compile_features(beman.utf_view PUBLIC cxx_std_23)
 else()
     target_sources(
