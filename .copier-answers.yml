@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Standard answers and internal state managed by Copier
+# _src_path is pinned to upstream so 'copier update' works even when the
+# project was copied from a local checkout.
+_commit: v2.4.1-38-g93cfcdc
+_src_path: gh:bemanproject/exemplar
+description: C++29 UTF Transcoding Views
+maintainer: ednolan
+minimum_cpp_build_version: '23'
+paper: P2728
+project_name: utf_view
+unit_test_library: gtest
+# Hidden variables manually tracked because 'when: false' omits them from _copier_answers
+owner: "bemanproject"
+ci_tests_cron: "44 16 * * 4"
+pre_commit_update_cron: "31 15 * * 6"
