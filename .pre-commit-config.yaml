@@ -14,7 +14,7 @@ repos:
     # This brings in a portable version of clang-format.
     # See also: https://github.com/ssciwr/clang-format-wheel
   # - repo: https://github.com/pre-commit/mirrors-clang-format
-  #   rev: v22.1.5
+  #   rev: v22.1.8
   #   hooks:
   #   - id: clang-format
   #     types_or: [c++, c]
@@ -40,6 +40,12 @@ repos:
     hooks:
       - id: codespell
 
+    # Embd check
+  - repo: https://github.com/ptsouchlos/embd-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: embd-status
+
     # Beman Standard checking via beman-tidy
   - repo: https://github.com/bemanproject/beman-tidy
     rev: v0.5.4
@@ -47,4 +53,4 @@ repos:
     - id: beman-tidy
       args: [".", "--verbose", "--require-all"]
 
-exclude: 'cookiecutter/|infra/|port/'
+exclude: 'infra/|port/'
